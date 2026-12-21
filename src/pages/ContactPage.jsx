@@ -19,6 +19,29 @@ export default function ContactPage() {
     subject: "",
     message: "",
   });
+
+  const submitForm = (event) => {
+  event.preventDefault();
+
+  const whatsappNumber = "918799757170";
+
+  const message = `
+Form Submission
+
+Name: ${form.name}
+Email: ${form.email}
+Phone: ${form.phone}
+
+Subject: ${form.subject}
+
+Message:
+${form.message}
+  `;
+
+  const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappURL, "_blank");
+};
   const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState(null);
   const update = (event) =>
@@ -54,7 +77,7 @@ export default function ContactPage() {
         </h1>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <form
-            onSubmit={submit}
+            onSubmit={submitForm}
             className="glass-strong space-y-3 rounded-2xl p-6"
           >
             {notice && (
@@ -80,10 +103,11 @@ export default function ContactPage() {
               className={fieldClass}
             />
             <input
+            required
               name="phone"
               value={form.phone}
               onChange={update}
-              placeholder="Phone (optional)"
+              placeholder="Phone number"
               aria-label="Phone (optional)"
               className={fieldClass}
             />

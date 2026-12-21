@@ -1,9 +1,10 @@
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { packageApi } from "../../services/api.js";
 import { packages as localPackages } from "../../data/packages.js";
-import PackageCard from "../packages/PackageCard.jsx";
+import PackageCard from "../layout/packages/PackageCard.jsx";
 import SectionHeading from "../ui/SectionHeading.jsx";
 
 export default function FeaturedPackagesSection() {

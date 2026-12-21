@@ -1,4 +1,3 @@
-
 import http from "./httpClient.js";
 
 // PACKAGE APIs
@@ -10,7 +9,6 @@ export const packageApi = {
     http.get(`/packages/${id}`).then((res) => res.data),
 };
 
-// CART APIs
 export const cartApi = {
   // GET /cart
   get: () =>
@@ -70,5 +68,5 @@ export const userProfile = {
 // ORDER APIs
 export const orderApi = {
   create: (payload) =>
-    http.post("/api/orders", payload).then((res) => res.data),
+    http.post("/api/orders", payload).then((res) => res.data.data),
 };

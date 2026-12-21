@@ -48,7 +48,7 @@ export default function SignInPage() {
     if (isCreate) {
       // CREATE ACCOUNT API
       const response = await axios.post(
-        'https://webdevelopment-backend-production.up.railway.app/auth/register',
+        'https://webdevelopment-backend-production-ebe5cc0a.up.railway.app/auth/register',
         {
           name: form.name,
           email: form.email,
@@ -69,20 +69,44 @@ export default function SignInPage() {
     } else {
       // SIGN IN API
       const response = await axios.post(
-        'https://webdevelopment-backend-production.up.railway.app/auth/login',
+        'https://webdevelopment-backend-production-ebe5cc0a.up.railway.app/auth/login',
         {
           email: form.email,
           password: form.password,
         }
+
       );
+      
+      console.log(response)
 
-      console.log('Login response:', response.data);
 
-      // Your backend returns the JWT token directly
-      const token = response.data;
+// Check whether the account is blocked
+if (response.data.status === "BLOCKED") {
+  setResult({
+    type: 'error',
+    text: 'Your account has been blocked. Please contact the administrator.',
+  });
 
-      // Save JWT token in browser local storage
-      localStorage.setItem('token', token);
+  return;
+}
+
+
+      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("user", JSON.stringify({
+  name: response.data.name,
+  email: response.data.email,
+  role:response.data.role,
+  
+}));
+if (response.data.role === "ADMIN") {
+  navigate("/admin/dashboard");
+} else {
+  navigate("/");
+}
+
+
+
+     
       window.dispatchEvent(new Event('authChange'));
 
       setResult({
@@ -90,7 +114,6 @@ export default function SignInPage() {
         text: 'Login successful!',
       });
 
-      navigate('/');
     }
   } catch (error) {
     console.error('Authentication error:', error);

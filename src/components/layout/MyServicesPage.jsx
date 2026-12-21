@@ -19,7 +19,7 @@ export default function MyServicesPage() {
       const token = localStorage.getItem("token");
 
       const response = await axios.get(
-        'https://webdevelopment-backend-production.up.railway.app/services/my-services',
+        'https://webdevelopment-backend-production-ebe5cc0a.up.railway.app/my-services',
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -143,12 +143,7 @@ export default function MyServicesPage() {
 
               </div>
 
-              <Link
-                to={`/dashboard/orders/${service.id}`}
-                className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-blue-200 hover:text-white"
-              >
-                View Details <ArrowUpRight size={15} />
-              </Link>
+              
 
             </article>
 

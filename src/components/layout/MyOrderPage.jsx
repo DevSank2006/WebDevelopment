@@ -4,8 +4,8 @@ import axios from "axios";
 import { useState, useEffect } from "react";
 
 const badge = (value) =>
-  value === 'Paid' || value === 'Completed'
-    ? 'bg-emerald-300/10 text-emerald-200'
+  value === 'SUCCESS' || value === 'Completed'
+    ? 'bg-green-300/10 text-emerald-200'
     : value === 'Failed' || value === 'Cancelled'
       ? 'bg-rose-300/10 text-rose-200'
       : value === 'Refunded'
@@ -25,12 +25,12 @@ const fetchMyOrders = async () => {
 
     const token = localStorage.getItem("token");
 
-    const response = await axios.get("https://webdevelopment-backend-production.up.railway.app/api/orders", {
+    const response = await axios.get("https://webdevelopment-backend-production-ebe5cc0a.up.railway.app/api/orders", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
     });
-
+      console.log(response.data)
     setOrders(response.data);
   } catch (err) {
     console.error("Error fetching orders:", err);
@@ -67,7 +67,7 @@ useEffect(() => {
             <article key={order.id} className="glass-strong rounded-3xl p-5 sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs text-slate-500">Order {order.id}</p>
+                  <p className="text-xs text-slate-500">Order Id: {order.id}</p>
                   <h2 className="mt-1 font-display text-xl font-semibold">
                     {order.items.length > 1
                       ? `${order.items.length} package line items`
@@ -86,7 +86,7 @@ useEffect(() => {
                   </ul>
 
                   <p className="mt-2 text-sm text-slate-400">
-                    Placed {new Date(`${order.date}T12:00:00`).toLocaleDateString()}
+                    Placed {new Date(`${order.date}`).toLocaleDateString()}
                   </p>
                 </div>
 
@@ -96,20 +96,20 @@ useEffect(() => {
               </div>
 
               <div className="mt-5 flex flex-wrap items-center gap-2">
-                <span className={`rounded-full px-3 py-1.5 text-xs ${badge(order.payment)}`}>
-                  Payment: {order.payment}
+                <span className={`rounded-full px-3 py-1.5 text-xs ${badge(order.paymentStatus)}`}>
+                  Payment: {order.paymentStatus}
                 </span>
                 <span className={`rounded-full px-3 py-1.5 text-xs ${badge(order.status)}`}>
                   Order: {order.status}
                 </span>
               </div>
 
-              <Link
+              {/* <Link
                 to={`/dashboard/orders/${order.id}`}
                 className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-blue-200 hover:text-white"
               >
                 View Details <ArrowUpRight size={15} />
-              </Link>
+              </Link> */}
             </article>
           ))}
         </section>

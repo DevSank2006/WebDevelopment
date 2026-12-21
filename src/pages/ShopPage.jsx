@@ -2,18 +2,19 @@ import { useEffect, useState } from "react";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import { packageApi } from "../services/api.js";
+import axios from "axios";
 import {
   categories as allCategories,
   packages as fallback,
 } from "../data/packages.js";
 import PageIntro from "../components/ui/PageIntro.jsx";
-import PackageCard from "../components/packages/PackageCard.jsx";
+import PackageCard from "../components/layout/packages/PackageCard.jsx";
 import StatusMessage from "../components/ui/StatusMessage.jsx";
 
 const categoryMap = {
-  clothing: "Clothing",
-  hospital: "Hospital",
-  software: "SaaS",
+  clothing: "CLOTHING",
+  hospital: "HOSPITAL",
+  software: "SASS",
   saas: "SaaS",
   ecommerce: "E-Commerce",
   "e-commerce": "E-Commerce",
@@ -37,6 +38,39 @@ export default function ShopPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [packages,setPackages ] = useState([]);
+
+
+
+
+  const fetchPackages = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+
+    console.log("Fetch function called");
+    console.log("JWT:", token);
+    const response = await axios.get(
+      "https://webdevelopment-backend-production-ebe5cc0a.up.railway.app/admin/services",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    console.log("Received data:", response.data);
+    console.log("JWT:", token);
+      const isActive=response.data.data.filter((pac)=>pac.active==true);
+    setPackages(isActive);
+  } catch (error) {
+    console.error("Error:", error.response?.data || error.message);
+  }
+};
+
+useEffect(() => {
+  fetchPackages();
+}, []);
   useEffect(() => {
     setSearchParams(
       category === "All" ? {} : { category: categoryMap[category] || category },
@@ -52,7 +86,9 @@ export default function ShopPage() {
           category: category === "All" ? undefined : category,
           search: search || undefined,
         });
-        if (active) setItems(data);
+        const activePackages=data.filter((pac)=>pac.active);
+        console.log(activePackages)
+        if (active) setItems(activePackages);
       } catch {
         if (active) {
           const query = search.toLowerCase();
@@ -87,7 +123,7 @@ export default function ShopPage() {
       <PageIntro
         eyebrow="Website package store"
         title="Pick your perfect website package"
-        description="Ready-to-customize blueprints made for the way your business grows."
+        description="Ready-to-customize blueprints made for the way your business grows"
       />
       <section className="px-5 pb-24 sm:px-8">
         <div className="mx-auto max-w-7xl">

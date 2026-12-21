@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { KeyRound, LogOut, ShieldCheck } from 'lucide-react';
 import axios from "axios";
 
+import {req} from "../Admin/AdminBackendApi"
+
 export default function SettingsPage() {
   const navigate = useNavigate();
   const [saved, setSaved] = useState(false);
@@ -19,22 +21,9 @@ const changePassword = async (event) => {
     setMessage("");
     setError("");
 
-    const token = localStorage.getItem("token");
 
-    const response = await axios.put(
-      "https://webdevelopment-backend-production.up.railway.app/profile/password/change",
-      {
-        currentPassword: currentPassword,
-        newPassword: newPassword,
-      },
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    );
-
-    setMessage(response.data);
+    const response = await req("PASSWORD",newPassword)
+    setMessage(response);
 
     setCurrentPassword("");
     setNewPassword("");

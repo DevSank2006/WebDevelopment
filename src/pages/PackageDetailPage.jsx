@@ -7,37 +7,22 @@ import {
   FileText,
   ShieldCheck,
 } from "lucide-react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams,useLocation } from "react-router-dom";
 import { packageApi } from "../services/api.js";
 import { findPackage } from "../data/packages.js";
 import { useCart } from "../hooks/useCart.jsx";
-import PackageArtwork from "../components/packages/PackageArtwork.jsx";
+import PackageArtwork from "../components/layout/packages/PackageArtwork.jsx"
 import StatusMessage from "../components/ui/StatusMessage.jsx";
-
 export default function PackageDetailPage() {
-  const { id } = useParams();
-  const [item, setItem] = useState(() => findPackage(id));
-  const [error, setError] = useState("");
+
+   console.log("PackageDetailPage rendered");
+
   const { add, message } = useCart();
-  useEffect(() => {
-    let active = true;
-    packageApi
-      .get(id)
-      .then((data) => {
-        if (active) setItem(data);
-      })
-      .catch((e) => {
-        if (active) {
-          setError(
-            e.response?.data?.message || "Could not load package details.",
-          );
-          setItem(findPackage(id));
-        }
-      });
-    return () => {
-      active = false;
-    };
-  }, [id]);
+  const location = useLocation();
+
+const item = location.state?.package;
+console.log(item)
+  
   if (!item)
     return (
       <section className="px-5 py-24 text-center">
@@ -56,11 +41,7 @@ export default function PackageDetailPage() {
         >
           <ArrowLeft size={15} /> All packages
         </Link>
-        {error && (
-          <div className="mb-4">
-            <StatusMessage>{error}</StatusMessage>
-          </div>
-        )}
+        
         {message && (
           <div className="mb-4">
             <StatusMessage type="success">{message}</StatusMessage>
@@ -73,7 +54,7 @@ export default function PackageDetailPage() {
               {item.category}
             </p>
             <h1 className="mt-3 font-display text-3xl font-extrabold sm:text-4xl">
-              {item.name}
+              {item.title}
             </h1>
             <p className="mt-4 text-sm leading-7 text-slate-400">
               {item.description}
@@ -81,11 +62,11 @@ export default function PackageDetailPage() {
             <div className="mt-6 flex gap-5 text-sm text-slate-400">
               <span className="flex items-center gap-2">
                 <FileText size={15} />
-                {item.pages} pages
+                {item.totalPages} pages
               </span>
               <span className="flex items-center gap-2">
                 <Clock3 size={15} />
-                {item.days} days
+                {item.estimatedDays} days
               </span>
             </div>
             <div className="my-6 border-t border-white/10" />

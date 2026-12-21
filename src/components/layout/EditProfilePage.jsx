@@ -2,11 +2,14 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { CheckCircle2, UserRound } from 'lucide-react';
+import {req} from "../Admin/AdminBackendApi";
 
 
 
 export default function EditProfilePage() {
   console.log('EditProfilePage component mounted');
+
+  const[originalPhone,setOriginalPhone]=useState("");
   const [profile, setProfile] = useState({
   name: '',
   phone: '',
@@ -30,14 +33,14 @@ const fetchMyProfile = async () => {
     const token = localStorage.getItem('token');
 
     const response = await axios.get(
-      'https://webdevelopment-backend-production.up.railway.app/auth/me',
+      'https://webdevelopment-backend-production-ebe5cc0a.up.railway.app/auth/me',
       {
         headers: {
           Authorization: `Bearer ${token}`,
         },
       }
     );
-
+    console.log(response.data)
     setProfile({
       name: response.data.name || '',
       phone: response.data.phone || '',
@@ -46,6 +49,8 @@ const fetchMyProfile = async () => {
       address: response.data.address || '',
       image: response.data.image || '',
     });
+
+    setOriginalPhone(response.data.phone);
 
   } catch (err) {
     setError(
@@ -67,11 +72,16 @@ const updateMyProfile = async (event) => {
 
     const token = localStorage.getItem('token');
 
+    async function updatePhoneReq(){
+      const res=await req("PHONE",profile.phone);
+
+    }
+
+
     await axios.put(
-      'https://webdevelopment-backend-production.up.railway.app/auth/me',
+      'https://webdevelopment-backend-production-ebe5cc0a.up.railway.app/auth/me',
       {
         name: profile.name,
-        phone: profile.phone,
         companyName: profile.company,
         address: profile.address,
       },
@@ -82,9 +92,14 @@ const updateMyProfile = async (event) => {
       }
     );
 
-    setSaved(true);
+      if (profile.phone !== originalPhone) {
+    await req("PHONE", profile.phone);
 
-  } catch (err) {
+    setOriginalPhone(profile.phone);   
+  }
+
+  setSaved(true);
+} catch (err) {
     setError(
       err.response?.data?.message ||
       'Unable to update your profile'
@@ -162,7 +177,7 @@ useEffect(() => {
   <div className="mt-4 flex items-center gap-3 rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-300">
     <CheckCircle2 size={20} className="shrink-0" />
     <div>
-      <p className="font-semibold">Profile updated successfully!</p>
+      <p className="font-semibold">Profile updated successfully! It will be reviewd</p>
       <p className="mt-0.5 text-xs text-emerald-200/70">
         Your account information has been saved.
       </p>
@@ -224,7 +239,6 @@ useEffect(() => {
                 className={inputClassName}
               />
             </label>
-
             <label className="text-sm text-slate-300">
               Company name
               <input

@@ -21,14 +21,14 @@ export default function PackageArtwork({ item, compact = false }) {
     <div
       className={`relative isolate overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br ${item.accent} ${compact ? "h-40" : "h-52"}`}
     >
-      {item.image && (
+      {item.imageUrl && (
         <img
-          src={item.image}
-          alt={item.name}
+          src={item.imageUrl}
+          alt={item.title}
           className="absolute inset-0 h-full w-full object-cover"
         />
       )}
-      {item.image && (
+      {item.imageUrl && (
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
       )}
       <div className="absolute -right-8 -top-12 h-48 w-48 rounded-full border border-white/10" />

@@ -14,6 +14,19 @@ export function CartProvider({ children }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [showToast, setShowToast] = useState(false);
+  const [showLoginPopup, setShowLoginPopup] = useState(false);
+
+  const handleAddToCart = () => {
+    
+    setShowLoginPopup(true);
+
+     setTimeout(() => {
+      setShowLoginPopup(false);
+    }, 1500);
+ 
+
+};
 
   // Load cart from Spring Boot
   const loadCart = useCallback(async () => {
@@ -29,6 +42,7 @@ export function CartProvider({ children }) {
       setError(null);
 
       const response = await cartApi.get();
+      console.log(response.items)
       setItems(response.items || []);
     } catch (err) {
       setError(
@@ -61,7 +75,8 @@ export function CartProvider({ children }) {
   // Add package
   const addToCart = async (serviceId, quantity = 1) => {
     if (!localStorage.getItem("token")) {
-      throw new Error("Please login first");
+      handleAddToCart()
+      return;
     }
 
     const response = await cartApi.add(serviceId, quantity);
@@ -108,7 +123,7 @@ export function CartProvider({ children }) {
     throw err;
   }
 };
-
+  
   const count = items.reduce(
     (sum, item) => sum + Number(item.quantity || 0),
     0
@@ -121,6 +136,7 @@ export function CartProvider({ children }) {
         count,
         loading,
         error,
+         showLoginPopup,
         add: addToCart,
         update: updateQuantity,
         delete: remove,
@@ -132,6 +148,13 @@ export function CartProvider({ children }) {
         loadCart,
       }}
     >
+
+        {showLoginPopup && (
+    <div className="fixed right-5 top-5 z-[9999] rounded-xl border border-blue-400/30 bg-[#101a32] px-5 py-4 text-sm font-medium text-white shadow-2xl">
+      <span className="mr-2 text-blue-400">ⓘ</span>
+      Please login first to add items to your cart.
+    </div>
+  )}
       {children}
     </CartContext.Provider>
   );

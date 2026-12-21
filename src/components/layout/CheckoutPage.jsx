@@ -97,8 +97,14 @@ async function handleSubmit(event) {
       referenceWebsite: referenceWebsite,
     };
 
+    console.log("1. Starting order creation");
     // Create order
     const createdOrder = await orderApi.create(orderPayload);
+    console.log("2. ORDER CREATED SUCCESSFULLY");
+console.log("Created Order:", createdOrder);
+console.log("Order ID:", createdOrder.id);
+console.log("Order Number:", createdOrder.orderNumber);
+console.log("Order Total:", createdOrder.total);
     console.log("Created order response:", createdOrder);
 await clearCart();
      navigate("/order-placed", {

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState,useEffect,useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ChevronDown, LogOut } from 'lucide-react';
 
@@ -10,17 +10,56 @@ const accountLinks = [
 ];
 
 export default function ProfileMenu({
-  name = 'Customer Account',
+  name = "user",
   email = 'Manage your account',
   image = '',
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
+  const menuRef=useRef(null)
+
+  useEffect(() => {
+
+    const handleClickOutside = (event) => {
+
+        if (
+            menuRef.current &&
+            !menuRef.current.contains(event.target)
+        ) {
+            setIsOpen(false);
+        }
+
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+
+    return () => {
+        document.removeEventListener('mousedown', handleClickOutside);
+    };
+
+}, []);
+
+
+  
+  const token = localStorage.getItem("token");
+
+let currentUser = {};
+
+try {
+  currentUser = JSON.parse(localStorage.getItem("user") || "{}");
+} catch {
+  currentUser = {};
+}
+
+const isAdmin =
+  Boolean(token) && currentUser.role?.toUpperCase() === "ADMIN";
 
   const closeMenu = () => setIsOpen(false);
 
   const handleLogout = () => {
    localStorage.removeItem('token');
+   localStorage.removeItem('user');
+
 
   window.dispatchEvent(new Event('authChange'));
 
@@ -29,7 +68,7 @@ export default function ProfileMenu({
   };
 
   return (
-    <div className="relative">
+    <div ref={menuRef} className="relative">
       <button
         type="button"
         onClick={() => setIsOpen((open) => !open)}
@@ -46,7 +85,7 @@ export default function ProfileMenu({
           />
         ) : (
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-sm font-bold text-white shadow-lg">
-            S
+            {name.trim().charAt(0).toUpperCase()}
           </span>
         )}
 
@@ -88,6 +127,16 @@ export default function ProfileMenu({
             </div>
 
             <nav className="py-1" aria-label="Customer account">
+              {isAdmin && (
+    <Link
+      to="/admin/dashboard"
+      role="menuitem"
+      onClick={closeMenu}
+      className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-blue-400 transition hover:bg-blue-400/10"
+    >
+      Admin Dashboard
+    </Link>
+  )}
               {accountLinks.map(({ label, to }) => (
                 <Link
                   key={to}

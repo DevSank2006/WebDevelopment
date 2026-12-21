@@ -172,7 +172,7 @@ console.log("Final order:", order);
               <div className="rounded-xl border border-white/10 bg-white/[.03] p-3">
                 <p className="text-xs text-slate-400">Payment</p>
                 <p className="mt-1 text-sm font-semibold">
-                  {order.payment || 'PENDING'}
+                  {order.paymentStatus || 'PENDING'}
                 </p>
               </div>
 

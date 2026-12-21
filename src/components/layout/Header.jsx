@@ -5,6 +5,8 @@ import { useCart } from "../../hooks/useCart.jsx";
 import ProfileMenu from '../layout/ProfileMenu.jsx';
 
 
+
+
 const links = [
   ["Home", "/"],
   ["Shop Packages", "/shop"],
@@ -16,28 +18,36 @@ const links = [
 export default function Header() {
   const { count } = useCart();
   const [open, setOpen] = useState(false);
-   const [isToken, setToken] = useState(null);
+   
+const [user, setUser] = useState(null);
+
+
 
 useEffect(() => {
+  const checkAuth = () => {
+    const token = localStorage.getItem("token");
+    const savedUser = localStorage.getItem("user");
 
-  const checkToken = () => {
-    setToken(localStorage.getItem("token"));
+    if (token && savedUser) {
+      setUser(JSON.parse(savedUser));
+    } else {
+      setUser(null);
+    }
   };
 
-  // Check token when Header first loads
-  checkToken();
+  checkAuth();
 
-  // Listen for changes from other browser tabs
-  window.addEventListener("storage", checkToken);
+  window.addEventListener("storage", checkAuth);
+  window.addEventListener("authChange", checkAuth);
 
-  // Listen for login/logout changes in this tab
-  window.addEventListener("authChange", checkToken);
-
-  // Remove listeners when Header is removed
   return () => {
-    window.removeEventListener("storage", checkToken);
-    window.removeEventListener("authChange", checkToken);
-  };
+    window.removeEventListener("storage", checkAuth);
+    window.removeEventListener("authChange", checkAuth);
+
+  }
+
+
+
 
 }, []);
 
@@ -83,8 +93,8 @@ useEffect(() => {
     </span>
   )}
 </Link>
-          {isToken ? (
-  <ProfileMenu />
+          {user  ? (
+  <ProfileMenu name={user.name}/>
 ) : (
   <Link to="/signin" className="...">
     Sign In

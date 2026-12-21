@@ -20,6 +20,14 @@ import SettingsPage from "./components/layout/SettingsPage.jsx"
 import EditProfilePage from "./components/layout/EditProfilePage.jsx"
 import CheckoutPage from "./components/layout/CheckoutPage.jsx"
 import Thankyou from "./components/layout/Thankyour.jsx"
+import AdminDashboard from "./components/Admin/AdminDashboard.jsx"
+import AdminUsersPage from "./components/Admin/UserManagement.jsx"
+import PackageManagement from "./components/Admin/PackageManagement.jsx"
+import CredentialApproval from "./components/Admin/CredentialApproaval.jsx";
+import UserDetails from "./components/Admin/UserDetails.jsx";
+import ProtectedAdminRoute  from "./ProtectedAdminRoute.jsx"
+
+
 
 
 
@@ -54,16 +62,22 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
           <Route path="/verify-now" element={<VerificationPage />} />
           <Route path="/dashboard/orders" element={<MyOrderPage />} />
-        
+            
           <Route path="/dashboard/services" element={<MyServicesPage />} />
            <Route path="/dashboard/settings" element={<SettingsPage />} />
            <Route path="/dashboard/profile" element={<EditProfilePage />} />
            <Route path="/checkout" element={<CheckoutPage />} />
            <Route path="/order-placed" element={<Thankyou />} />
 
-          
+            <Route element={<ProtectedAdminRoute />}>
+           <Route path="admin/dashboard" element={<AdminDashboard />} />
+             <Route path="admin/users" element={<AdminUsersPage />} />
+               <Route path="admin/packages" element={<PackageManagement />} />
+                 <Route path="admin/credential-requests" element={<CredentialApproval />} />
+                 <Route path="admin/users/:userId" element={<UserDetails />} />
+                 </Route>
+                 
 
-          
         </Routes>
       </div>
       <Footer />
