@@ -19,7 +19,7 @@ export default function MyServicesPage() {
       const token = localStorage.getItem("token");
 
       const response = await axios.get(
-        'https://webdevelopment-backend-production-ebe5cc0a.up.railway.app/my-services',
+        'webdevelopment-backend-production-ebe5cc0a.up.railway.app/services/my-services',
         {
           headers: {
             Authorization: `Bearer ${token}`,
