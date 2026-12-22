@@ -22,11 +22,12 @@ import CheckoutPage from "./components/layout/CheckoutPage.jsx"
 import Thankyou from "./components/layout/Thankyour.jsx"
 import AdminDashboard from "./components/Admin/AdminDashboard.jsx"
 import AdminUsersPage from "./components/Admin/UserManagement.jsx"
-import PackageManagement from "./components/Admin/PackageManagement.jsx"
+import PackageManagement from "./components/Admin/PackageManagement.jsx";
 import CredentialApproval from "./components/Admin/CredentialApproaval.jsx";
 import UserDetails from "./components/Admin/UserDetails.jsx";
-import ProtectedAdminRoute  from "./ProtectedAdminRoute.jsx"
+import ProtectedAdminRoute  from "./ProtectedAdminRoute.jsx";
 
+import OrderDetailsPage from "./components/layout/OrderDetailsPage.jsx";
 
 
 
@@ -69,11 +70,15 @@ export default function App() {
            <Route path="/checkout" element={<CheckoutPage />} />
            <Route path="/order-placed" element={<Thankyou />} />
 
+           <Route path="/dashboard/orders/:orderNumber" element={<OrderDetailsPage />} />
+
             <Route element={<ProtectedAdminRoute />}>
            <Route path="admin/dashboard" element={<AdminDashboard />} />
              <Route path="admin/users" element={<AdminUsersPage />} />
                <Route path="admin/packages" element={<PackageManagement />} />
                  <Route path="admin/credential-requests" element={<CredentialApproval />} />
+
+
                  <Route path="admin/users/:userId" element={<UserDetails />} />
                  </Route>
                  

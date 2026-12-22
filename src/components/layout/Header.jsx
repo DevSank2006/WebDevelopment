@@ -3,7 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { Menu, ShoppingCart, X } from "lucide-react";
 import { useCart } from "../../hooks/useCart.jsx";
 import ProfileMenu from '../layout/ProfileMenu.jsx';
-
+import {getMyProfile} from "../Admin/AdminBackendApi.js"
 
 
 
@@ -21,7 +21,15 @@ export default function Header() {
    
 const [user, setUser] = useState(null);
 
+const[profile,setProfile]=useState('');
 
+async function getUserData(){
+  const res=await getMyProfile();
+  console.log(res);
+  setProfile(res.profilePhoto
+  ? `data:image/jpeg;base64,${res.profilePhoto}`
+  : '')
+}
 
 useEffect(() => {
   const checkAuth = () => {
@@ -34,6 +42,8 @@ useEffect(() => {
       setUser(null);
     }
   };
+
+  getUserData()
 
   checkAuth();
 
@@ -94,7 +104,7 @@ useEffect(() => {
   )}
 </Link>
           {user  ? (
-  <ProfileMenu name={user.name}/>
+  <ProfileMenu name={user.name} profile={profile}/>
 ) : (
   <Link to="/signin" className="...">
     Sign In

@@ -1,11 +1,23 @@
 
 import axios from "axios";
 
-const adminApi = axios.create({
-    baseURL: "https://webdevelopment-backend-production-ebe5cc0a.up.railway.app"
+
+const localApi=axios.create({
+    url:"http://localhost:8080",
+     headers: {
+        "Content-Type": "application/json"
+    }
 });
 
-// Request interceptor
+const adminApi = axios.create({
+    baseURL: "https://webdevelopment-backend-production-ebe5cc0a.up.railway.app",
+    headers: {
+        "Content-Type": "application/json"
+    }
+
+});
+
+// Request intercepto
 adminApi.interceptors.request.use((config) => {
     const token = localStorage.getItem("token");
 
@@ -15,6 +27,50 @@ adminApi.interceptors.request.use((config) => {
 
     return config;
 });
+
+
+
+export const getMyProfile = async () => {
+    try {
+        const response = await adminApi.get("/auth/me");
+        return response.data;
+
+    } catch (error) {
+        console.error("Get Profile Error:", error.response?.data || error.message);
+        throw error;
+    }
+};
+
+export const updateMyProfile = async (profileData) => {
+    try {
+        const response = await adminApi.put("/auth/me", profileData);
+        return response.data;
+    } catch (error) {
+        console.error("Update Profile Error:", error.response?.data || error.message);
+        throw error;
+    }}
+
+
+export const getOrderDetails = async (orderNumber) => {
+  try {
+    const response = await adminApi.get(
+      `/api/orders/${"AP-2026-70289307"}`
+    );
+    console.log("Order Details Response:", response.data);
+
+    return response.data;
+
+  } catch (error) {
+    console.error(
+      "Failed to fetch order details:",
+      error.response?.data || error.message
+    );
+
+    throw error;
+  }
+};
+
+
 
 // Reusable error logger
 const logApiError = (error, functionName, payload = null) => {

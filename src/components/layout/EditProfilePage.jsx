@@ -7,7 +7,7 @@ import {req} from "../Admin/AdminBackendApi";
 
 
 export default function EditProfilePage() {
-  console.log('EditProfilePage component mounted');
+
 
   const[originalPhone,setOriginalPhone]=useState("");
   const [profile, setProfile] = useState({
@@ -23,7 +23,8 @@ const [loading, setLoading] = useState(true);
 const [error, setError] = useState('');
 const [saved, setSaved] = useState(false);
 const [saving, setSaving] = useState(false);
-
+const [profilePhoto, setProfilePhoto] = useState(null);
+const [preview, setPreview] = useState("");
 
 const fetchMyProfile = async () => {
   try {
@@ -47,7 +48,9 @@ const fetchMyProfile = async () => {
       company: response.data.companyName || '',
       email: response.data.email || '',
       address: response.data.address || '',
-      image: response.data.image || '',
+      image: response.data.profilePhoto
+  ? `data:image/jpeg;base64,${response.data.profilePhoto}`
+  : '',
     });
 
     setOriginalPhone(response.data.phone);
@@ -84,6 +87,9 @@ const updateMyProfile = async (event) => {
         name: profile.name,
         companyName: profile.company,
         address: profile.address,
+        ...(profilePhoto &&{
+          profilePhoto:profilePhoto
+        })
       },
       {
         headers: {
@@ -126,19 +132,37 @@ useEffect(() => {
     setSaved(false);
   }
 
-  function handleImageUpload(event) {
-    const file = event.target.files?.[0];
+   const handleImageChange = (e) => {
+  const file = e.target.files[0];
 
-    if (!file) return;
+  if (!file) return;
 
-    const reader = new FileReader();
-
-    reader.onload = () => {
-      updateField('image', reader.result);
-    };
-
-    reader.readAsDataURL(file);
+  if (!file.type.startsWith("image/")) {
+    alert("Please select a valid image");
+    return;
   }
+
+  if (file.size > 2 * 1024 * 1024) {
+    alert("Image must be less than 2 MB");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    const base64 = reader.result.split(",")[1];
+
+    setProfilePhoto(base64);
+    setPreview(reader.result);
+    setSaved(false);
+  };
+
+  reader.onerror = () => {
+    setError("Unable to read image");
+  };
+
+  reader.readAsDataURL(file);
+};
 
  
   if (loading) {
@@ -191,15 +215,15 @@ useEffect(() => {
           {/* Profile picture */}
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-blue-400/10 text-blue-100">
-              {profile.image ? (
-                <img
-                  src={profile.image}
-                  alt="Profile"
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <UserRound size={28} aria-hidden="true" />
-              )}
+               {preview || profile.image ? (
+    <img
+      src={preview || profile.image}
+      alt="Profile"
+      className="h-full w-full object-cover"
+    />
+  ) : (
+    <UserRound size={28} aria-hidden="true" />
+  )}
             </div>
 
             <label className="cursor-pointer rounded-xl border border-white/10 px-4 py-2.5 text-sm text-slate-200 hover:bg-white/5">
@@ -207,7 +231,7 @@ useEffect(() => {
               <input
                 type="file"
                 accept="image/*"
-                onChange={handleImageUpload}
+                onChange={handleImageChange}
                 className="sr-only"
               />
             </label>

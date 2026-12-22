@@ -23,27 +23,40 @@ export default function VerificationPage() {
     return;
   }
 
-  try {
-    setStatus('sending');
-    setMessage('');
+ try {
+  setStatus('sending');
+  setMessage('');
 
-    const response = await authApi.verifyEmail(email, code);
+  const response = await authApi.verifyEmail(email, code);
 
-    // Backend successfully verified the account
-    setStatus('sent');
-    setMessage('Account created successfully! Redirecting to sign in...');
+  // Save JWT token
+  localStorage.setItem('token', response.token);
 
-    // Wait 1 second before redirecting
-    setTimeout(() => {
-      navigate('/signin');
-    }, 1000);
+  // Save user details
+  localStorage.setItem('user', JSON.stringify(response.user));
 
-  } catch (error) {
-    setStatus('error');
-    setMessage(
-      error.response?.data?.message || 'Invalid verification code.'
-    );
+  // Notify Header and other components
+  window.dispatchEvent(new Event('authChange'));
+
+  setStatus('sent');
+  setMessage('Account verified successfully! Logging you in...');
+
+  // Redirect after 1 second
+setTimeout(() => {
+  if (response.user?.role === "ADMIN") {
+    navigate('/admin/dashboard');
+  } else {
+    navigate('/');
   }
+}, 1000);
+ 
+
+} catch (error) {
+  setStatus('error');
+  setMessage(
+    error.response?.data?.message || 'Invalid verification code.'
+  );
+}
 };
 
 

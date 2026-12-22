@@ -19,6 +19,7 @@ export default function PackageDetailPage() {
 
   const { add, message } = useCart();
   const location = useLocation();
+  
 
 const item = location.state?.package;
 console.log(item)

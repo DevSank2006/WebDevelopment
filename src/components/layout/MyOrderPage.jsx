@@ -104,12 +104,12 @@ useEffect(() => {
                 </span>
               </div>
 
-              {/* <Link
-                to={`/dashboard/orders/${order.id}`}
+              <Link
+                to={`/dashboard/orders/${order.orderNumber}`}
                 className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-blue-200 hover:text-white"
               >
                 View Details <ArrowUpRight size={15} />
-              </Link> */}
+              </Link>
             </article>
           ))}
         </section>

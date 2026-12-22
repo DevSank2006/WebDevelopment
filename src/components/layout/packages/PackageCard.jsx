@@ -6,7 +6,7 @@ import { useState } from "react";
 
 export default function PackageCard({ item, compact = false }) {
   const { add,showLoginPopup  } = useCart();
-  const [showToast, setShowToast] = useState(false);
+  const [showToast, setShowToast] = useState(true);
 
 const handleAddToCart = async () => {
    const response = await add(item.id, 1);
@@ -79,7 +79,7 @@ setShowToast(true);
             className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-lg transition hover:brightness-110"
           >
            <div
-  className={`absolute left-1/2 top-2 right-10  left-35  z-50 w-max -translate-x-36 transition-all duration-300 ${
+  className={`absolute -top-0 left-32  z-50 w-max -translate-x-36 transition-all duration-300 md:top-[20px] md:left-6 lg:top-[40px] lg:left-0 ${
     showToast
       ? "-translate-y-[calc(100%+10px)] opacity-100"
       : "-translate-y-[calc(100%+4px)] opacity-0 pointer-events-none"
