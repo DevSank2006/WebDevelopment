@@ -6,7 +6,7 @@ import { useState } from "react";
 
 export default function PackageCard({ item, compact = false }) {
   const { add,showLoginPopup  } = useCart();
-  const [showToast, setShowToast] = useState(true);
+  const [showToast, setShowToast] = useState(false);
 
 const handleAddToCart = async () => {
    const response = await add(item.id, 1);
