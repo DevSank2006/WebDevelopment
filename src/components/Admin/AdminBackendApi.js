@@ -54,7 +54,7 @@ export const updateMyProfile = async (profileData) => {
 export const getOrderDetails = async (orderNumber) => {
   try {
     const response = await adminApi.get(
-      `/api/orders/${"AP-2026-70289307"}`
+      `/api/orders/${orderNumber}`
     );
     console.log("Order Details Response:", response.data);
 
